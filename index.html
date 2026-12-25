@@ -2,19 +2,34 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>прости меня :(</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>с днём рождения, китя 💗</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   
-  body {
+  html, body {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
     font-family: 'Segoe UI', Tahoma, sans-serif;
-    background: linear-gradient(135deg, #ffe0e6 0%, #ffd1dc 50%, #ffb6c1 100%);
-    min-height: 100vh;
-    overflow-x: hidden;
-    color: #4a1c2c;
+    color: #fff;
+    -webkit-tap-highlight-color: transparent;
   }
-
+  
+  body {
+    background: radial-gradient(circle at 20% 30%, #ff8fab 0%, #e91e63 30%, #880e4f 60%, #2a0a1a 100%);
+    background-size: 300% 300%;
+    animation: bgShift 20s ease infinite;
+    position: relative;
+  }
+  
+  @keyframes bgShift {
+    0%, 100% { background-position: 0% 0%; }
+    50% { background-position: 100% 100%; }
+  }
+  
+  /* ===== Парящие сердечки ===== */
   .hearts-bg {
     position: fixed;
     inset: 0;
@@ -24,229 +39,286 @@
   }
   .heart-float {
     position: absolute;
-    font-size: 24px;
-    opacity: 0.35;
+    opacity: 0;
     animation: floatUp linear infinite;
   }
   @keyframes floatUp {
-    0%   { transform: translateY(105vh) rotate(0deg); opacity: 0; }
-    10%  { opacity: 0.4; }
-    90%  { opacity: 0.4; }
-    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    0%   { transform: translateY(110vh) rotate(0deg) scale(0.6); opacity: 0; }
+    10%  { opacity: 0.6; }
+    90%  { opacity: 0.6; }
+    100% { transform: translateY(-10vh) rotate(360deg) scale(1.2); opacity: 0; }
   }
-
-  .container {
-    position: relative;
-    z-index: 1;
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 40px 20px 80px;
-  }
-
-  header {
-    text-align: center;
-    padding: 30px 0 40px;
-    animation: fadeIn 1.2s ease;
-  }
-  h1 {
-    font-size: clamp(2rem, 6vw, 3.5rem);
-    color: #c2185b;
-    text-shadow: 2px 2px 8px rgba(194,24,91,0.2);
-    margin-bottom: 12px;
-    letter-spacing: -1px;
-  }
-  .subtitle {
-    font-size: 1.15rem;
-    color: #8e3a5a;
-    font-style: italic;
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(-20px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  .sorry-card {
-    background: rgba(255,255,255,0.85);
-    backdrop-filter: blur(10px);
-    border-radius: 24px;
-    padding: 40px 35px;
-    box-shadow: 0 20px 50px rgba(194,24,91,0.15);
-    border: 2px solid rgba(255,255,255,0.6);
-    margin-bottom: 40px;
-    animation: fadeIn 1.2s ease 0.3s backwards;
-  }
-  .sorry-card p {
-    font-size: 1.15rem;
-    line-height: 1.8;
-    margin-bottom: 18px;
-    color: #4a1c2c;
-  }
-  .sorry-card p:last-child { margin-bottom: 0; }
-  .sorry-card strong { color: #c2185b; }
-
-  .signature {
-    text-align: right;
-    margin-top: 25px;
-    font-size: 1.3rem;
-    color: #c2185b;
-    font-weight: 600;
-  }
-
-  .gallery-title {
-    text-align: center;
-    font-size: 1.8rem;
-    color: #c2185b;
-    margin-bottom: 25px;
-    animation: fadeIn 1.2s ease 0.6s backwards;
-  }
-  .gallery {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 18px;
-    animation: fadeIn 1.2s ease 0.9s backwards;
-  }
-  .photo {
-    position: relative;
-    aspect-ratio: 1/1;
-    border-radius: 18px;
-    overflow: hidden;
-    box-shadow: 0 10px 25px rgba(194,24,91,0.2);
-    background: linear-gradient(135deg, #ffe0e6, #ffb6c1);
-    cursor: pointer;
-    transition: transform 0.35s ease, box-shadow 0.35s ease;
-  }
-  .photo:hover {
-    transform: translateY(-6px) scale(1.02);
-    box-shadow: 0 18px 35px rgba(194,24,91,0.35);
-  }
-  .photo img {
-    width: 100%; height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.5s ease;
-  }
-  .photo:hover img { transform: scale(1.08); }
-  .photo::after {
-    content: '';
-    position: absolute; inset: 0;
-    background: linear-gradient(to top, rgba(194,24,91,0.4), transparent 55%);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    pointer-events: none;
-  }
-  .photo:hover::after { opacity: 1; }
-
-  .final-btn-wrap {
-    text-align: center;
-    margin-top: 50px;
-    animation: fadeIn 1.2s ease 1.2s backwards;
-  }
-  .final-btn {
-    background: linear-gradient(135deg, #ff4d79, #c2185b);
-    color: #fff;
-    border: none;
-    padding: 18px 40px;
-    font-size: 1.15rem;
-    font-weight: 600;
-    border-radius: 50px;
-    cursor: pointer;
-    box-shadow: 0 10px 25px rgba(194,24,91,0.4);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-    font-family: inherit;
-  }
-  .final-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 15px 35px rgba(194,24,91,0.55);
-  }
-  .final-btn:active { transform: translateY(0); }
-
-  .lightbox {
+  
+  /* ===== Загрузочный экран ===== */
+  #loading {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.85);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    z-index: 100;
-    padding: 20px;
-    animation: fadeIn 0.3s ease;
-  }
-  .lightbox.open { display: flex; }
-  .lightbox img {
-    max-width: 92vw;
-    max-height: 88vh;
-    border-radius: 12px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
-    animation: zoomIn 0.35s ease;
-  }
-  @keyframes zoomIn {
-    from { transform: scale(0.85); opacity: 0; }
-    to   { transform: scale(1); opacity: 1; }
-  }
-  .lightbox-close {
-    position: absolute;
-    top: 20px; right: 25px;
-    font-size: 2.2rem;
-    color: #fff;
-    cursor: pointer;
-    background: none;
-    border: none;
-    line-height: 1;
-    opacity: 0.8;
-    transition: opacity 0.2s;
-  }
-  .lightbox-close:hover { opacity: 1; }
-
-  .photo.placeholder {
+    z-index: 9999;
+    background: radial-gradient(circle at 50% 50%, #e91e63 0%, #2a0a1a 100%);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #fff;
-    font-size: 1rem;
-    opacity: 0.7;
-    pointer-events: none;
-    text-align: center;
-    padding: 20px;
+    flex-direction: column;
+    gap: 28px;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
   }
-
+  #loading.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .loader-cat {
+    font-size: 92px;
+    animation: catBounce 1.4s ease-in-out infinite;
+    filter: drop-shadow(0 10px 30px rgba(255,105,180,0.7));
+  }
+  @keyframes catBounce {
+    0%, 100% { transform: scale(1) translateY(0) rotate(-3deg); }
+    50% { transform: scale(1.18) translateY(-14px) rotate(3deg); }
+  }
+  .loader-text {
+    font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+    color: #fff;
+    text-align: center;
+    padding: 0 20px;
+    letter-spacing: 0.5px;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.75; }
+    50% { opacity: 1; }
+  }
+  .loader-dots::after {
+    content: '';
+    display: inline-block;
+    animation: dots 1.5s steps(4, end) infinite;
+  }
+  @keyframes dots {
+    0% { content: ''; }
+    25% { content: '.'; }
+    50% { content: '..'; }
+    75% { content: '...'; }
+  }
+  
+  /* ===== Сцена ===== */
+  #app {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    display: none;
+  }
+  #slides {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+  
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px 120px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s ease;
+  }
+  .slide.active {
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 2;
+  }
+  
+  /* ===== Фото ===== */
+  .slide-photo-wrap {
+    max-width: 88vw;
+    max-height: 62vh;
+    opacity: 0;
+    transform: scale(1.2);
+    filter: blur(30px);
+    transition: opacity 1s ease,
+                transform 1.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+                filter 1s ease;
+    border-radius: 24px;
+  }
+  .slide.active .slide-photo-wrap {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+  .slide-photo {
+    max-width: 100%;
+    max-height: 62vh;
+    display: block;
+    border-radius: 24px;
+    object-fit: contain;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6),
+                0 0 0 4px rgba(255,255,255,0.15),
+                0 0 100px rgba(255,105,180,0.45);
+    transition: transform 1s ease;
+  }
+  .slide.active .slide-photo {
+    animation: kenBurns 14s ease-in-out infinite alternate;
+  }
+  @keyframes kenBurns {
+    0%   { transform: scale(1) rotate(-0.3deg); }
+    100% { transform: scale(1.08) rotate(0.3deg); }
+  }
+  
+  /* ===== Подпись ===== */
+  .slide-caption {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%) translateY(40px);
+    opacity: 0;
+    font-size: clamp(1.05rem, 3vw, 1.5rem);
+    font-weight: 600;
+    text-align: center;
+    color: #fff;
+    text-shadow: 0 4px 30px rgba(0,0,0,0.85), 0 0 40px rgba(255,105,180,0.5);
+    max-width: 88vw;
+    padding: 12px 26px;
+    border-radius: 40px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.22);
+    transition: all 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s;
+    letter-spacing: 0.3px;
+  }
+  .slide.active .slide-caption {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  
+  /* ===== Hero-слайд (wall.png) ===== */
+  .slide-hero {
+    padding: 0;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.55) saturate(1.2);
+    animation: heroZoom 20s ease-in-out infinite alternate;
+  }
+  .slide:not(.active) .hero-bg { animation-play-state: paused; }
+  @keyframes heroZoom {
+    0%   { transform: scale(1); }
+    100% { transform: scale(1.12); }
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(42,10,26,0.35), rgba(42,10,26,0.85));
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+  }
+  .hero-title {
+    font-size: clamp(2.2rem, 7.5vw, 5.2rem);
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.05;
+    color: #fff;
+    text-shadow: 0 6px 40px rgba(0,0,0,0.85), 0 0 60px rgba(255,105,180,0.8);
+    opacity: 0;
+    transform: scale(0.8) translateY(30px);
+    transition: opacity 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s,
+                transform 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s;
+  }
+  .slide.active .hero-title {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    animation: titleGlow 3s ease-in-out 1.6s infinite;
+  }
+  @keyframes titleGlow {
+    0%, 100% { text-shadow: 0 6px 40px rgba(0,0,0,0.85), 0 0 60px rgba(255,105,180,0.8); }
+    50%      { text-shadow: 0 6px 40px rgba(0,0,0,0.85), 0 0 110px rgba(255,105,180,1), 0 0 160px rgba(255,182,193,0.9); }
+  }
+  .hero-sub {
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: #ffb6d9;
+    font-style: italic;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease 0.9s, transform 1s ease 0.9s;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.85);
+    letter-spacing: 1px;
+  }
+  .slide.active .hero-sub {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  /* ===== Точки-навигация ===== */
+  #dots {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 100;
+    padding: 10px 18px;
+    background: rgba(0,0,0,0.35);
+    border-radius: 30px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.4);
+    transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+  }
+  .dot.active {
+    background: #fff;
+    width: 32px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(255,255,255,0.9);
+  }
+  
+  /* ===== Искры на клик ===== */
   .sparkle {
     position: fixed;
-    font-size: 30px;
     pointer-events: none;
-    z-index: 200;
-    animation: sparkleOut 1.2s ease forwards;
+    z-index: 500;
+    animation: sparkleOut 1.4s ease forwards;
   }
   @keyframes sparkleOut {
-    0%   { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
-    100% { transform: translate(-50%, -200px) scale(1.8); opacity: 0; }
+    0%   { transform: translate(-50%, -50%) scale(0.3) rotate(0deg); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1.6) rotate(360deg) translateY(-100px); opacity: 0; }
   }
-
-  .loader {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    color: #c2185b;
-    font-size: 1rem;
-    padding: 20px;
-    animation: fadeIn 0.6s ease;
-  }
-  .loader-spinner {
-    width: 22px;
-    height: 22px;
-    border: 3px solid rgba(194,24,91,0.25);
-    border-top-color: #c2185b;
-    border-radius: 50%;
-    animation: spin 0.9s linear infinite;
-  }
-  @keyframes spin {
-    to { transform: rotate(360deg); }
-  }
-
+  
+  /* ===== Мобилки ===== */
   @media (max-width: 500px) {
-    .sorry-card { padding: 28px 22px; }
-    .gallery { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .slide-photo-wrap { max-width: 94vw; max-height: 56vh; }
+    .slide-photo { max-height: 56vh; }
+    .slide-caption { bottom: 80px; font-size: 1rem; padding: 10px 18px; }
+  }
+  @media (max-height: 500px) {
+    .slide-photo-wrap { max-height: 45vh; }
+    .slide-photo { max-height: 45vh; }
+    .slide-caption { bottom: 55px; font-size: 0.9rem; }
+    .hero-title { font-size: 2rem; }
   }
 </style>
 </head>
@@ -254,62 +326,67 @@
 
 <div class="hearts-bg" id="heartsBg"></div>
 
-<div class="container">
-
-  <header>
-    <h1>вик, прости :(</h1>
-  </header>
-
-  <section class="sorry-card">
-    <p>кисенок, прости меня, пожалуйста :(</p>
-    <p>я был не прав. знаю, что ты сейчас в соседней комнате и тебе плохо, и мне самому от этого хреново.</p>
-    <p>надеюсь, этот сайт тебя хоть немного развеселит. тут наши фотки и всякое такое 💗</p>
-    <p class="signature">— твой</p>
-  </section>
-
-  <h2 class="gallery-title">наши моменты ✨</h2>
-  <div class="loader" id="loader">
-    <div class="loader-spinner"></div>
-    <span id="loaderText">Загружаю наши фотографии...</span>
-  </div>
-  <div class="gallery" id="gallery"></div>
-
-  <div class="final-btn-wrap">
-    <button class="final-btn" onclick="forgive()">я тебя люблю 💗</button>
-  </div>
-
+<div id="loading">
+  <div class="loader-cat">🐱</div>
+  <div class="loader-text">китя еще растет, подожди немного<span class="loader-dots"></span></div>
 </div>
 
-<div class="lightbox" id="lightbox">
-  <button class="lightbox-close" onclick="closeLightbox()">×</button>
-  <img id="lightboxImg" src="" alt="">
+<div id="app">
+  <div id="slides"></div>
+  <div id="dots"></div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
 <script>
-  // ---- Плавающие сердечки ----
+  // ============ КОНФИГ ============
+  const REPO = 'microbiwe/vikaprostipj';
+  const WALL_FILE = 'wall.png';
+  const AUTO_ADVANCE_MS = 7000;
+
+  // подписи — в твоём стиле, по кругу
+  const CAPTIONS = [
+    'ты самое красивое, что со мной случалось',
+    'спасибо, что ты есть. правда',
+    'я тебя люблю. очень-очень',
+    'пусть всё сбудется, что там себе надумала',
+    'ты моя самая любимая',
+    'обнимаю тебя крепко-крепко',
+    'самый любимый человек на свете',
+    'с тобой всегда хорошо. всегда',
+    'я так рад, что ты у меня есть',
+    'ты лучшая, китя',
+    'моя любимая девочка 💗',
+    'ты моё самое любимое чудо'
+  ];
+
+  const HEART_EMOJIS = ['💗','💕','❤️','💖','💘','🌸','✨','💝'];
+  const HEIC_RE = /\.(heic|heif)$/i;
+  const IMG_RE  = /\.(jpe?g|png|webp|gif|heic|heif)$/i;
+
+  // ============ ПАРЯЩИЕ СЕРДЕЧКИ ============
   const heartsBg = document.getElementById('heartsBg');
-  const heartEmojis = ['💗', '💕', '❤️', '💖', '💘', '🌸'];
-  for (let i = 0; i < 25; i++) {
+  for (let i = 0; i < 32; i++) {
     const h = document.createElement('div');
     h.className = 'heart-float';
-    h.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+    h.textContent = HEART_EMOJIS[Math.floor(Math.random() * HEART_EMOJIS.length)];
     h.style.left = Math.random() * 100 + '%';
-    h.style.animationDuration = (10 + Math.random() * 15) + 's';
+    h.style.animationDuration = (8 + Math.random() * 12) + 's';
     h.style.animationDelay = Math.random() * 15 + 's';
-    h.style.fontSize = (16 + Math.random() * 24) + 'px';
+    h.style.fontSize = (14 + Math.random() * 32) + 'px';
     heartsBg.appendChild(h);
   }
 
-  // ---- Галерея: читаем photos.json ----
-  const gallery = document.getElementById('gallery');
-  const loader = document.getElementById('loader');
-  const loaderText = document.getElementById('loaderText');
+  // ============ ЗАГРУЗКА РЕПО ============
+  async function fetchRepoFiles() {
+    const resp = await fetch(
+      `https://api.github.com/repos/${REPO}/contents/`,
+      { cache: 'no-store' }
+    );
+    if (!resp.ok) throw new Error('API: ' + resp.status);
+    return resp.json();
+  }
 
-  const HEIC_EXT = /\.(heic|heif)$/i;
-  const IMG_EXT  = /\.(jpe?g|png|webp|gif|heic|heif)$/i;
-
-  async function convertHeic(url) {
+  async function convertHeicFromUrl(url) {
     if (typeof heic2any !== 'function') throw new Error('heic2any не загружен');
     const blob = await fetch(url).then(r => r.blob());
     const result = await heic2any({ blob, toType: 'image/jpeg', quality: 0.85 });
@@ -317,112 +394,184 @@
     return URL.createObjectURL(out);
   }
 
-  function addPhotoToGallery(src, alt) {
-    const div = document.createElement('div');
-    div.className = 'photo';
-    const img = document.createElement('img');
-    img.src = src;
-    img.alt = alt;
-    img.loading = 'lazy';
-    div.appendChild(img);
-    div.onclick = () => openLightbox(src);
-    gallery.appendChild(div);
-  }
-
   function naturalSort(a, b) {
-    return a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' });
+    return a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' });
   }
 
-  (async () => {
-    let files = [];
+  function preloadImage(src) {
+    return new Promise(resolve => {
+      const img = new Image();
+      img.onload = img.onerror = () => resolve();
+      img.src = src;
+    });
+  }
+
+  // ============ СБОРКА СЛАЙДОВ ============
+  let currentSlide = 0;
+  let timer = null;
+  let slideEls = [];
+
+  async function buildSlides() {
+    const loaderText = document.querySelector('.loader-text');
+    let files;
     try {
-      const r = await fetch('photos.json', { cache: 'no-store' });
-      if (!r.ok) throw new Error('photos.json не найден');
-      const data = await r.json();
-      files = Array.isArray(data) ? data : (data.files || []);
+      files = await fetchRepoFiles();
     } catch (e) {
-      console.error('Не удалось загрузить photos.json:', e);
-      loader.style.display = 'none';
-      const ph = document.createElement('div');
-      ph.className = 'photo placeholder';
-      ph.textContent = '⚠️ нет photos.json';
-      gallery.appendChild(ph);
+      console.error(e);
+      loaderText.innerHTML = 'что-то пошло не так :( обнови страничку';
       return;
     }
 
-    files = files.filter(f => IMG_EXT.test(f)).sort(naturalSort);
+    const imgs = files
+      .filter(f => f.type === 'file' && IMG_RE.test(f.name))
+      .filter(f => f.name.toLowerCase() !== WALL_FILE.toLowerCase())
+      .sort(naturalSort);
 
-    if (files.length === 0) {
-      loader.style.display = 'none';
-      const ph = document.createElement('div');
-      ph.className = 'photo placeholder';
-      ph.textContent = '📷 тут пока пусто';
-      gallery.appendChild(ph);
-      return;
-    }
+    const wallExists = files.some(f => f.name.toLowerCase() === WALL_FILE.toLowerCase());
 
-    let count = 0;
-    for (let i = 0; i < files.length; i++) {
-      const file = files[i];
-      const isHeic = HEIC_EXT.test(file);
+    // Hero всегда первый
+    const allPhotos = [{
+      type: 'hero',
+      src: wallExists ? WALL_FILE : null
+    }];
 
-      if (isHeic) {
-        loader.style.display = 'flex';
-        loaderText.textContent = `конвертирую фото ${i + 1} из ${files.length}...`;
-        try {
-          const url = await convertHeic(file);
-          addPhotoToGallery(url, file);
-          count++;
-        } catch (e) {
-          console.error('HEIC не сконвертировался:', file, e);
-        }
-      } else {
-        addPhotoToGallery(file, file);
-        count++;
+    // Остальные фотки
+    for (const file of imgs) {
+      loaderText.innerHTML = `китя растет... готовлю ${file.name}<span class="loader-dots"></span>`;
+      try {
+        const url = HEIC_RE.test(file.name)
+          ? await convertHeicFromUrl(file.download_url)
+          : file.download_url;
+        allPhotos.push({ type: 'photo', src: url, name: file.name });
+      } catch (e) {
+        console.error('пропускаю', file.name, e);
       }
     }
 
-    loader.style.display = 'none';
+    // DOM
+    const slidesEl = document.getElementById('slides');
+    const dotsEl = document.getElementById('dots');
+    slideEls = [];
+    let photoIdx = 0;
 
-    if (count === 0) {
-      const ph = document.createElement('div');
-      ph.className = 'photo placeholder';
-      ph.textContent = '📷 не удалось загрузить фото';
-      gallery.appendChild(ph);
-    }
-  })();
+    allPhotos.forEach((p, i) => {
+      const slide = document.createElement('div');
+      slide.className = 'slide' + (p.type === 'hero' ? ' slide-hero' : '');
+      slide.dataset.index = i;
 
-  // ---- Лайтбокс ----
-  const lightbox = document.getElementById('lightbox');
-  const lightboxImg = document.getElementById('lightboxImg');
+      if (p.type === 'hero') {
+        const bgImg = p.src ? `<img class="hero-bg" src="${p.src}" alt="">` : '';
+        const overlay = p.src ? '<div class="hero-overlay"></div>' : '';
+        slide.innerHTML = `
+          ${bgImg}
+          ${overlay}
+          <div class="hero-content">
+            <h1 class="hero-title">с днём рождения, китя 💗</h1>
+            <p class="hero-sub">темочка-котеночка</p>
+          </div>
+        `;
+      } else {
+        const caption = CAPTIONS[photoIdx % CAPTIONS.length];
+        photoIdx++;
+        slide.innerHTML = `
+          <div class="slide-photo-wrap">
+            <img class="slide-photo" src="${p.src}" alt="">
+          </div>
+          <div class="slide-caption">${caption}</div>
+        `;
+      }
 
-  function openLightbox(src) {
-    lightboxImg.src = src;
-    lightbox.classList.add('open');
+      slidesEl.appendChild(slide);
+      slideEls.push(slide);
+
+      const dot = document.createElement('div');
+      dot.className = 'dot';
+      dot.addEventListener('click', (e) => {
+        e.stopPropagation();
+        gotoSlide(i);
+      });
+      dotsEl.appendChild(dot);
+    });
+
+    // Прелоад
+    await Promise.all(allPhotos.map(p => p.src ? preloadImage(p.src) : Promise.resolve()));
+
+    // Показ
+    document.getElementById('loading').classList.add('hidden');
+    document.getElementById('app').style.display = 'block';
+    showSlide(0);
+    resetTimer();
   }
-  function closeLightbox() {
-    lightbox.classList.remove('open');
-  }
-  lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox) closeLightbox();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeLightbox();
-  });
 
-  // ---- Кнопка ----
-  function forgive() {
-    for (let i = 0; i < 25; i++) {
+  // ============ ЛОГИКА СЛАЙДШОУ ============
+  function showSlide(index) {
+    slideEls.forEach((el, i) => el.classList.toggle('active', i === index));
+    document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === index));
+    currentSlide = index;
+  }
+  function gotoSlide(index) {
+    showSlide(index);
+    resetTimer();
+  }
+  function nextSlide() {
+    if (!slideEls.length) return;
+    showSlide((currentSlide + 1) % slideEls.length);
+  }
+  function prevSlide() {
+    if (!slideEls.length) return;
+    showSlide((currentSlide - 1 + slideEls.length) % slideEls.length);
+  }
+  function resetTimer() {
+    clearInterval(timer);
+    timer = setInterval(nextSlide, AUTO_ADVANCE_MS);
+  }
+
+  // ============ ИСКРЫ / КЛИКИ ============
+  function spawnSparkles(x, y, count = 7) {
+    for (let i = 0; i < count; i++) {
       const s = document.createElement('div');
       s.className = 'sparkle';
-      s.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
-      s.style.left = (Math.random() * 100) + 'vw';
-      s.style.top = (Math.random() * 100) + 'vh';
-      s.style.animationDelay = (Math.random() * 0.4) + 's';
+      s.textContent = HEART_EMOJIS[Math.floor(Math.random() * HEART_EMOJIS.length)];
+      s.style.left = (x + (Math.random() - 0.5) * 90) + 'px';
+      s.style.top  = (y + (Math.random() - 0.5) * 90) + 'px';
+      s.style.fontSize = (18 + Math.random() * 28) + 'px';
+      s.style.animationDelay = (Math.random() * 0.25) + 's';
       document.body.appendChild(s);
       setTimeout(() => s.remove(), 1800);
     }
   }
+
+  document.addEventListener('click', (e) => {
+    if (!document.getElementById('loading').classList.contains('hidden')) return;
+    if (e.target.classList.contains('dot')) return;
+    spawnSparkles(e.clientX, e.clientY, 7);
+    nextSlide();
+    resetTimer();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') {
+      nextSlide(); resetTimer();
+    } else if (e.key === 'ArrowLeft') {
+      prevSlide(); resetTimer();
+    }
+  });
+
+  // Свайпы
+  let touchStartX = 0;
+  document.addEventListener('touchstart', (e) => {
+    touchStartX = e.touches[0].clientX;
+  }, { passive: true });
+  document.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 50 && slideEls.length) {
+      if (dx < 0) nextSlide(); else prevSlide();
+      resetTimer();
+    }
+  }, { passive: true });
+
+  // ============ СТАРТ ============
+  buildSlides();
 </script>
 
 </body>
